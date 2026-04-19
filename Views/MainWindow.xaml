@@ -1,0 +1,100 @@
+﻿<Window x:Class="BookShopApp.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookShopApp"
+        mc:Ignorable="d"
+        Title="Книжный магазин" Height="600" Width="1000">
+    <Grid>
+        <TabControl>
+            <TabItem Header="Книги">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5">
+                        <Grid Margin="5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label Content="Название" Grid.Row="0"/>
+                            <TextBox Width="150" Text="{Binding SearchTitle, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1"/>
+                        </Grid>
+                        <Grid Margin="5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label Content="Автор" Grid.Row="0"/>
+                            <TextBox Width="150" Text="{Binding SearchAuthor, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1"/>
+                        </Grid>
+                        <Grid Margin="5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label Content="Жанр" Grid.Row="0"/>
+                            <TextBox Width="150" Text="{Binding SearchGenre, UpdateSourceTrigger=PropertyChanged}" Grid.Row="1"/>
+                        </Grid>
+                        <Button Content="Поиск" Command="{Binding SearchCommand}" Margin="5" VerticalAlignment="Bottom"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Books}" SelectedItem="{Binding SelectedBook}" AutoGenerateColumns="False" Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Title}"/>
+                            <DataGridTextColumn Header="Автор" Binding="{Binding Author}"/>
+                            <DataGridTextColumn Header="Издательство" Binding="{Binding Publisher}"/>
+                            <DataGridTextColumn Header="Страницы" Binding="{Binding Pages}"/>
+                            <DataGridTextColumn Header="Жанр" Binding="{Binding Genre}"/>
+                            <DataGridTextColumn Header="Год" Binding="{Binding Year}"/>
+                            <DataGridTextColumn Header="Закупочная цена" Binding="{Binding CostPrice}"/>
+                            <DataGridTextColumn Header="Цена продажи" Binding="{Binding SalePrice}"/>
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="5">
+                        <Button Content="Добавить" Command="{Binding AddBookCommand}" Margin="5"/>
+                        <Button Content="Редактировать" Command="{Binding EditBookCommand}" Margin="5"/>
+                        <Button Content="Удалить" Command="{Binding DeleteBookCommand}" Margin="5"/>
+                        <Button Content="Продать" Command="{Binding SellBookCommand}" Margin="5"/>
+                        <Button Content="Списать" Command="{Binding WriteOffCommand}" Margin="5"/>
+                        <Button Content="Отложить" Command="{Binding HoldCommand}" Margin="5"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Отчеты">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5">
+                        <Label Content="Период" Margin="5"/>
+                        <ComboBox Width="100" SelectedItem="{Binding Period}" Margin="5">
+                            <ComboBoxItem Content="day"/>
+                            <ComboBoxItem Content="week"/>
+                            <ComboBoxItem Content="month"/>
+                            <ComboBoxItem Content="year"/>
+                        </ComboBox>
+                        <Button Content="Новинки" Command="{Binding LoadNewReleasesCommand}" Margin="5"/>
+                        <Button Content="Бестселлеры" Command="{Binding LoadBestSellersCommand}" Margin="5"/>
+                        <Button Content="Популярные авторы" Command="{Binding LoadPopularAuthorsCommand}" Margin="5"/>
+                        <Button Content="Популярные жанры" Command="{Binding LoadPopularGenresCommand}" Margin="5"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding SearchResults}" AutoGenerateColumns="False" Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Title}"/>
+                            <DataGridTextColumn Header="Автор" Binding="{Binding Author}"/>
+                            <DataGridTextColumn Header="Жанр" Binding="{Binding Genre}"/>
+                            <DataGridTextColumn Header="Количество проданных" Binding="{Binding SoldQuantity}" Visibility="Collapsed"/>
+                            <!-- Для бестселлеров -->
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
